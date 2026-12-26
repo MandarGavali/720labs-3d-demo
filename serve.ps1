@@ -24,7 +24,7 @@ while ($listener.IsListening) {
       if ($c.Request.Headers['Range'] -match '^bytes=(\d+)-(\d*)$') { # the film: sent in pieces, so it can be skipped through
         $from = [long]$Matches[1]; if ($Matches[2]) { $to = [Math]::Min($to, [long]$Matches[2]) }
         if ($from -ge $s.Length) { $r.StatusCode = 416; continue }
-        $to = [Math]::Min($to, $from + 4MB - 1); $r.StatusCode = 206; $r.Headers['Content-Range'] = "bytes $from-$to/$($s.Length)"
+        $to = [Math]::Min($to, $from + 4MB - 1); $r.StatusCode = 206; $r.Headers['Cache-Control'] = 'no-store'; $r.Headers['Content-Range'] = "bytes $from-$to/$($s.Length)"
       }
       $r.ContentLength64 = $to - $from + 1
       if ($c.Request.HttpMethod -ne 'HEAD') {
@@ -32,5 +32,5 @@ while ($listener.IsListening) {
         while ($left -gt 0) { $n = $s.Read($b, 0, [Math]::Min($b.Length, $left)); if ($n -le 0) { break }; $r.OutputStream.Write($b, 0, $n); $left -= $n }
       }
     } finally { $s.Close() }
-  } catch { } finally { try { $r.Close() } catch { } }
+  } catch { $r.Abort() } finally { try { $r.Close() } catch { } } # Abort: the browser stopped listening halfway
 }
