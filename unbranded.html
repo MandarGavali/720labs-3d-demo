@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-tour="tour-unbranded.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The demo home</title>
+<meta name="theme-color" content="#15262b">
+<meta name="description" content="Walk through The demo home in 360 degrees. Computer-generated images.">
+<meta property="og:title" content="The demo home">
+<meta property="og:description" content="Walk through The demo home in 360 degrees. Computer-generated images.">
+<meta property="og:image" content="share.jpg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315262b' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f0532d'/%3E%3C/svg%3E">
+  <script src="standalone.js"></script>
+  <script type="module" crossorigin src="./assets/index-BC_5ho67.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B5mQYNLB.css">
+<link rel="preload" as="fetch" crossorigin href="home.mesh">
+<link rel="preload" as="fetch" crossorigin href="home/day/0_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/1_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/2_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/3_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/4_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/5_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/6_tiny.jpg">
+<link rel="preload" as="fetch" crossorigin href="home/day/7_tiny.jpg">
+</head>
+<body>
+<main>
+  <canvas id="view" tabindex="0" role="application" aria-roledescription="walk through the home" aria-label="Inside the home. Up and down arrows walk, left and right arrows turn. Or pick a room on the plan."></canvas>
+  <div id="tags"></div>
+  <header id="bar">
+    <h1 id="title"></h1>
+    <div id="light" role="group" aria-label="Light in the home" hidden><button value="day" aria-pressed="true">Day</button><button value="night" aria-pressed="false">Night</button></div>
+    <nav aria-label="About this home">
+      <button data-open="photos" hidden>Photos</button>
+      <button data-open="facts">Details</button>
+      <button data-open="film" hidden>Film</button>
+      <button data-open="contact" class="lead" hidden>Contact</button>
+    </nav>
+  </header>
+  <section id="sheet" aria-label="Floor plan">
+    <div id="plan"></div>
+    <div id="tray" hidden></div>
+    <div id="guide" role="group" aria-label="Guided tour" hidden>
+      <p id="led"><b id="spot"></b><span id="who">AI voice guide</span><span id="marks" role="img"></span></p>
+      <p id="said"></p>
+      <div id="say">
+        <button id="prior" title="B">Back</button><button id="pause" title="P">Pause</button><button id="after" title="N">Next</button>
+        <button id="again">Start again</button><button id="mute" aria-pressed="false">Mute</button><button id="words" aria-pressed="true">Captions</button>
+      </div>
+    </div>
+    <div id="block">
+      <button class="cell step" id="back" aria-label="Previous room">‹</button>
+      <div class="cell name"><h2 id="room" aria-live="polite"></h2><p><span id="count"></span><span id="size"></span></p></div>
+      <button class="cell step" id="next" aria-label="Next room">›</button>
+      <button class="cell" id="open" aria-expanded="false" aria-controls="tray">Rooms</button>
+      <button class="cell" id="tour" hidden>Guided tour</button>
+      <button class="cell" id="fold" aria-expanded="true" aria-controls="plan">Hide plan</button>
+    </div>
+  </section>
+  <p id="label">Computer-generated images. <button data-open="notes">About these pictures</button></p>
+  <p id="hint"><span class="mouse">Click, then move the mouse to look around. Click a spot to walk there, or use W A S D. Esc gives the mouse back.</span><span class="grip">Drag to look around. Click a spot to walk there, or use W A S D.</span><span class="touch">Drag to look around. Tap anywhere to walk there, or use the pad.</span></p>
+  <i id="dot" aria-hidden="true"></i>
+  <div id="pad" aria-hidden="true"><i></i></div>
+  <p id="trouble" role="alert" hidden><span></span> <button>Try again</button></p>
+  <div id="cover"><p>Opening the tour</p></div>
+</main>
+<dialog id="panel" aria-labelledby="heading"><header><h2 id="heading"></h2><button id="close">Close</button></header><div id="body"></div></dialog>
+<noscript><p>This tour needs JavaScript. The floor plan is in <a href="plan.svg">plan.svg</a>.</p></noscript>
+</body>
+</html>
